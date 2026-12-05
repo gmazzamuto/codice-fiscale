@@ -5,7 +5,7 @@ defmodule CodiceFiscale.MixProject do
     [
       app: :codice_fiscale,
       version: "0.1.1",
-      elixir: "~> 1.16.1",
+      elixir: "~> 1.16",
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
