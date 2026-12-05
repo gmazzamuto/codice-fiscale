@@ -158,4 +158,17 @@ defmodule CodiceFiscaleTest do
                )
     end
   end
+
+  describe "valido?/1" do
+    test "returns true for a valid codice fiscale" do
+      assert CodiceFiscale.valido?("RSSMRA80A01H501U")
+    end
+
+    test "returns false for an invalid codice fiscale" do
+      assert not CodiceFiscale.valido?("RSSMRA80A01H502U")
+      assert not CodiceFiscale.valido?("invalid")
+      assert not CodiceFiscale.valido?("")
+      assert not CodiceFiscale.valido?(nil)
+    end
+  end
 end

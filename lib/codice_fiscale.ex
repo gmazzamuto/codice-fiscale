@@ -77,6 +77,8 @@ defmodule CodiceFiscale do
     end
   end
 
+  defdelegate valido?(codice_fiscale), to: CodiceFiscale.Validation
+
   defp log_info(message) do
     if Application.get_env(:codice_fiscale, :logging_enabled, true) do
       Logger.info(message)

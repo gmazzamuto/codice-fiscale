@@ -1,4 +1,7 @@
 defmodule CodiceFiscale.Validation do
+  alias CodiceFiscale.CharCheck
+
+
   @moduledoc """
   ITA: Valida i parametri utili per il codice fiscale.
 
@@ -92,5 +95,27 @@ defmodule CodiceFiscale.Validation do
       true -> :ok
       false -> {:error, "Codice non valido"}
     end
+  end
+
+  @doc """
+  ITA: Verifica se un codice fiscale è valido.
+
+  ENG: Verifies if a codice fiscale is valid.
+
+  ## Example
+
+      iex> CodiceFiscale.valido?("RSSMRA80A01H501U")
+      true
+
+  """
+  def valido?(codice_fiscale) when is_binary(codice_fiscale) do
+    String.match?(codice_fiscale, ~r"[A-Z0-9]{16}") and control_char_valid?(codice_fiscale)
+  end
+
+  def valido?(_codice_fiscale), do: false
+
+  defp control_char_valid?(codice_fiscale) do
+    {parziale, cc} = String.split_at(codice_fiscale, -1)
+    cc == CharCheck.calcola_carattere_controllo(parziale)
   end
 end
